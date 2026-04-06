@@ -1,0 +1,50 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2112                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      sampleDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// 定義採樣類型，例如 sets 或 surfaces
+type sets; // 或 surfaces
+
+libs ("libsampling.so"); // 使用的庫
+
+// 插值方式
+interpolationScheme cellPoint; // 可選：cellPoint、cellPointFace 等
+
+// 輸出格式
+setFormat raw; // 可選格式：csv、vtk、raw 等
+
+// 要採樣的物理場
+fields
+(
+    p       // 壓力場
+    U       // 速度場
+    k
+);
+
+// 幾何區域定義，例如線或點
+sets
+(
+    profile_x0
+    {
+        type        uniform;
+        axis        z;
+        start       ( 0  0   0.);
+        end         ( 0  0 500.);
+        nPoints	    101;
+    } 
+);
+
+
+// *********************************************************************** //

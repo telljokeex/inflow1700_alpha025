@@ -1,0 +1,123 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  8
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+scale 1;
+
+//************ 2D Empty Domain 幾何設定 ****************//
+addDistance 500;
+x2  -250.; 
+x3  1760.;
+
+x1 #calc " $x2 - $addDistance "; // -750 (西側，出口 outlet_W)
+x4 #calc " $x3 + $addDistance "; // 2260 (東側，入口 inlet_E)
+
+yMin -0.5;
+yMax  0.5;
+
+zMin   0.;
+zMax   600.;           
+
+// X 方向網格數 (維持約每 20m 一格)
+x1Cells  25;  
+x2Cells  100; 
+x3Cells  25;  
+
+yCells   1; 
+
+// Z 方向網格數與等比擴張 (底層約 1.56m，完美捕捉高剪力)
+zCells   60;  
+zRatio   20;  
+
+vertices
+(
+    // x1 (西側，出口)
+    ($x1 $yMin $zMin) ($x1 $yMin $zMax) ($x1 $yMax $zMax) ($x1 $yMax $zMin)
+    // x2 (交界 1)
+    ($x2 $yMin $zMin) ($x2 $yMin $zMax) ($x2 $yMax $zMax) ($x2 $yMax $zMin)
+    // x3 (交界 2)
+    ($x3 $yMin $zMin) ($x3 $yMin $zMax) ($x3 $yMax $zMax) ($x3 $yMax $zMin)
+    // x4 (東側，入口)
+    ($x4 $yMin $zMin) ($x4 $yMin $zMax) ($x4 $yMax $zMax) ($x4 $yMax $zMin)
+);
+
+blocks
+(
+    hex (0 4 7 3 1 5 6 2) ($x1Cells $yCells $zCells) simpleGrading (1 1 $zRatio)
+    hex (4 8 11 7 5 9 10 6) ($x2Cells $yCells $zCells) simpleGrading (1 1 $zRatio)
+    hex (8 12 15 11 9 13 14 10) ($x3Cells $yCells $zCells) simpleGrading (1 1 $zRatio)
+);
+
+edges ();
+
+boundary
+(
+    inlet_E
+    {
+        type patch;
+        faces ((12 13 14 15));
+    }
+    outlet_W
+    {
+        type patch;
+        faces ((0 3 2 1));
+    }
+    bottom_1
+    {
+        type wall;
+        faces ((0 4 7 3));
+    }
+    bottom_2
+    {
+        type wall;
+        faces ((4 8 11 7));
+    }
+    bottom_3
+    {
+        type wall;
+        faces ((8 12 15 11));
+    }
+    top	
+    {
+        type patch;
+        faces (
+            (1 2 6 5)    
+            (5 6 10 9)   
+            (9 10 14 13) 
+        );
+    }
+    side_S
+    {
+        type empty;
+        faces
+        (
+            (0 1 5 4)
+            (4 5 9 8)
+            (8 9 13 12)
+        );
+    }
+    side_N
+    {
+        type empty;
+        faces
+        (
+            (3 7 6 2)
+            (7 11 10 6)
+            (11 15 14 10)
+        );
+    }
+);
+
+mergePatchPairs ();
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //

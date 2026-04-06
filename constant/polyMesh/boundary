@@ -1,0 +1,77 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+/*   Windows 32 and 64 bit porting by blueCAPE: http://www.bluecape.com.pt   *\
+|  Based on Windows porting (2.0.x v4) by Symscape: http://www.symscape.com   |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       polyBoundaryMesh;
+    location    "constant/polyMesh";
+    object      boundary;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+8
+(
+    inlet_E
+    {
+        type            patch;
+        nFaces          60;
+        startFace       17790;
+    }
+    outlet_W
+    {
+        type            patch;
+        nFaces          60;
+        startFace       17850;
+    }
+    bottom_1
+    {
+        type            wall;
+        inGroups        List<word> 1(wall);
+        nFaces          25;
+        startFace       17910;
+    }
+    bottom_2
+    {
+        type            wall;
+        inGroups        List<word> 1(wall);
+        nFaces          100;
+        startFace       17935;
+    }
+    bottom_3
+    {
+        type            wall;
+        inGroups        List<word> 1(wall);
+        nFaces          25;
+        startFace       18035;
+    }
+    top
+    {
+        type            patch;
+        nFaces          150;
+        startFace       18060;
+    }
+    side_S
+    {
+        type            empty;
+        inGroups        List<word> 1(empty);
+        nFaces          9000;
+        startFace       18210;
+    }
+    side_N
+    {
+        type            empty;
+        inGroups        List<word> 1(empty);
+        nFaces          9000;
+        startFace       27210;
+    }
+)
+
+// ************************************************************************* //
